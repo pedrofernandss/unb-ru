@@ -63,6 +63,12 @@ group :development, :test do
   gem "rspec-rails", "~> 8.0"
 
   gem "database_cleaner"
+
+  # Qualidade do código (Sprint 3): Flog/Reek/Flay para o ABC score por método.
+  gem "rubycritic", require: false
+
+  # Documentação do código (Sprint 3): bin/rails rdoc e bin/rails rdoc:coverage.
+  gem "rdoc", require: false
 end
 
 group :development do
@@ -71,6 +77,8 @@ group :development do
 end
 
 group :test do
+  # Cobertura dos testes RSpec (Sprint 3). Iniciada no topo de spec/rails_helper.rb.
+  gem "simplecov", require: false
   gem "pdf-reader", "~> 2.15", require: "pdf/reader"
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"

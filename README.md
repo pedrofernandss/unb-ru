@@ -17,7 +17,7 @@ modelo de dados em [`docs/entity-relationship-model.md`](docs/entity-relationshi
 
 ## Tecnologias
 
-- Ruby 3.4.10 (ver [`.ruby-version`](.ruby-version)) e Rails 8.1
+- Ruby 3.4.13 (ver [`.ruby-version`](.ruby-version)) e Rails 8.1
 - SQLite como banco de dados
 - HAML para as views, Propshaft para os assets e Hotwire (Turbo e Stimulus)
 - RSpec, Minitest, Cucumber e Capybara para os testes
@@ -27,7 +27,7 @@ modelo de dados em [`docs/entity-relationship-model.md`](docs/entity-relationshi
 
 ### Pré-requisitos
 
-- Ruby 3.4.10. Recomendamos um gerenciador de versões como
+- Ruby 3.4.13. Recomendamos um gerenciador de versões como
   [mise](https://mise.jdx.dev/) ou [rbenv](https://github.com/rbenv/rbenv),
   que leem o `.ruby-version` automaticamente.
 - SQLite 3 e as bibliotecas de compilação do sistema (`build-essential` e
@@ -85,6 +85,16 @@ bin/brakeman --no-pager                        # vulnerabilidades comuns do Rail
 Os cenários em `features/` são executados por padrão com o driver `rack_test`,
 que não executa JavaScript. Por isso toda tela deve funcionar com formulários e
 links comuns, e o Hotwire entra como melhoria progressiva.
+
+### Documentação do código
+
+Cada classe e método de `app/` tem um comentário RDoc com descrição, argumentos,
+retorno e efeitos colaterais (redirects e mudanças no banco).
+
+```bash
+bin/rails rdoc           # gera o HTML em doc/app (abrir doc/app/index.html)
+bin/rails rdoc:coverage  # lista o que ainda está sem documentação
+```
 
 ## Estrutura do projeto
 
